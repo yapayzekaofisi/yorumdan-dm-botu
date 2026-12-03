@@ -1,0 +1,5 @@
+.env
+veri/
+ayarlar.json
+node_modules/
+*.log

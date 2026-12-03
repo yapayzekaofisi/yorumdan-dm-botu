@@ -1,0 +1,23 @@
+[Unit]
+Description=Yorumdan DM botu (Instagram yorum -> DM)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dmbot
+Group=dmbot
+WorkingDirectory=/opt/yorumdan-dm-botu
+ExecStart=/usr/bin/env node bin/calistir.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/yorumdan-dm-botu/veri
+MemoryMax=150M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

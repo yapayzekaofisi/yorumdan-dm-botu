@@ -1,0 +1,13 @@
+{
+  "name": "yorumdan-dm-botu",
+  "version": "1.0.0",
+  "description": "Instagram'da yoruma anahtar kelime yazana DM'den otomatik link gönderen, yapay zekâ gerektirmeyen küçük bot",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "test": "node --test",
+    "deneme": "node bin/deneme.mjs",
+    "start": "node bin/calistir.mjs"
+  }
+}
