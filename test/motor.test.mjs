@@ -51,7 +51,7 @@ test('takip eden kişinin yorumuna linkler özel yanıtla gider ve yoruma cevap 
   const { motor, api, depo } = kur({ api: sahteApi({ takip: { U1: true } }) });
   await motor.isle(yorumGovdesi('C1', 'U1', 'kılavuz'));
   assert.deepEqual(adlar(api), ['profil', 'ozelYanit', 'yorumaCevap']);
-  assert.equal(api.cagrilar[1][2], ORNEK.kurallar[0].mesaj);
+  assert.equal(api.cagrilar[1][2], ORNEK.kurallar.find(k => k.ad === 'kilavuz').mesaj);
   assert.equal(depo.oku().kisiler.U1.asama, 'gonderildi');
 });
 

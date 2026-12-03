@@ -11,6 +11,11 @@
   ],
   "kurallar": [
     {
+      "ad": "telegram",
+      "kelimeler": ["telegram", "senaryo"],
+      "mesaj": "İşte Telegram senaryo botu, tamamen ücretsiz 👇\n\nKod ve kurulum: https://github.com/yapayzekaofisi/telegram-senaryo-botu\nAdım adım video: https://youtu.be/c1R5docL6u0\nTüm kılavuzlar: https://yapayzekaofisi.github.io\n\nTakıldığın yeri videonun altına yaz, birlikte bakalım.\n(Bu mesaj otomatik gönderildi.)"
+    },
+    {
       "ad": "kilavuz",
       "kelimeler": ["kılavuz", "klavuz", "rehber", "link"],
       "mesaj": "İşte kılavuz, tamamen ücretsiz 👇\n\nKurulum paketi: https://github.com/yapayzekaofisi/kendi-ofisini-kur\nAdım adım video: https://youtu.be/L0h1h93ofrc\nTüm kılavuzlar: https://yapayzekaofisi.github.io\n\nTakıldığın yeri videonun altına yaz, birlikte bakalım.\n(Bu mesaj otomatik gönderildi.)"

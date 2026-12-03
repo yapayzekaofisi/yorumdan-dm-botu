@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ayarDogrula, envCoz } from '../src/ayar.mjs';
+import { metindenKural } from '../src/metin.mjs';
 
 const ORNEK = JSON.parse(fs.readFileSync(new URL('../ayarlar.ornek.json', import.meta.url), 'utf8'));
 const kopya = () => structuredClone(ORNEK);
@@ -18,7 +19,7 @@ test('kural yoksa hata verir', () => {
 
 test('mesajı eksik kuralı adıyla bildirir', () => {
   const a = kopya();
-  delete a.kurallar[0].mesaj;
+  delete a.kurallar.find(k => k.ad === 'kilavuz').mesaj;
   assert.ok(ayarDogrula(a).some(h => h.includes('kilavuz') && h.includes('mesaj')));
 });
 
@@ -51,4 +52,10 @@ test('eksik mesaj metni ve sınır hata verir', () => {
 
 test('.env metnini çözer: yorum ve boş satır atlanır, tırnak kaldırılır', () => {
   assert.deepEqual(envCoz('# yorum\n\nA=1\nB="iki kelime"\nC=\'uc\'\n  D = dort \nbozuk satir\n'), { A: '1', B: 'iki kelime', C: 'uc', D: 'dort' });
+});
+
+test('örnek ayarlarda "telegram" yorumu Telegram botu kuralına, "kılavuz" yorumu kılavuz kuralına gider', () => {
+  assert.equal(metindenKural('Telegram linki lütfen', ORNEK.kurallar).ad, 'telegram');
+  assert.equal(metindenKural('kılavuz', ORNEK.kurallar).ad, 'kilavuz');
+  assert.match(ORNEK.kurallar.find(k => k.ad === 'telegram').mesaj, /telegram-senaryo-botu/);
 });

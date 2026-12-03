@@ -8,7 +8,7 @@ const ORNEK = JSON.parse(fs.readFileSync(new URL('../ayarlar.ornek.json', import
 const ayar = (degisen = {}) => ({ ...structuredClone(ORNEK), ...degisen });
 const DK = 60_000;
 const T0 = Date.UTC(2026, 11, 3, 12, 0, 0);
-const LINKLER = ORNEK.kurallar[0].mesaj;
+const LINKLER = ORNEK.kurallar.find(k => k.ad === 'kilavuz').mesaj;
 const yorum = (metin, yorumId = 'C1') => ({ tur: 'yorum', olayId: `yorum:${yorumId}`, yorumId, kisiId: 'U1', kullaniciAdi: 'deneme', metin, medyaId: 'M1' });
 const mesaj = (metin, yuk = null) => ({ tur: 'mesaj', olayId: 'mesaj:x', kisiId: 'U1', metin, yuk });
 
